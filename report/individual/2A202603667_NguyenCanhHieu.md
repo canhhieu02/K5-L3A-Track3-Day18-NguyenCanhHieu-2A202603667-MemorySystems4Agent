@@ -151,6 +151,19 @@ Tác động: hồ sơ gọn hơn, fact cũ không còn đúng sẽ tự biến 
 
 ## AI, tài liệu tham khảo và khó khăn
 
-- **Công cụ AI**: Claude Code (Anthropic) viết phần lớn code trong `lab/src/`, các test cá nhân (gồm `test_bonus.py`), phần bonus B1–B3 và bản nháp báo cáo này, theo yêu cầu của tôi. Tôi tự đọc lại code, chạy test và benchmark, và chịu trách nhiệm giải thích. [Bổ sung: phần bạn tự sửa/tự hiểu.]
+- **Công cụ AI**: Claude Code (Anthropic) viết phần lớn code trong `lab/src/`, các test cá nhân (gồm `test_bonus.py`), phần bonus B1–B3 và bản nháp báo cáo này, theo yêu cầu của tôi. Tôi tự đọc lại code, chạy test và benchmark, và chịu trách nhiệm giải thích.
+- **Phần tôi tự quyết định và thực hiện:**
+  - Chọn làm cả 3 bonus.
+  - Chọn provider Gemini (gói free) cho live mode; tự tạo API key trên Google AI Studio và tự điền vào `.env` ở máy, không chia sẻ key cho AI hay đưa vào repo.
+  - Khi `gemini-2.5-flash` báo không tìm thấy model và `gemini-3.5-flash` bị 504, tôi quyết định chuyển sang `gemini-3.5-flash-lite`.
+  - Yêu cầu rà soát danh sách file trước khi nộp, đảm bảo `.env` và các ghi chú riêng không bị push.
+- **Cách tôi kiểm chứng:**
+  - Không tin vào mô tả của AI mà dựa trên output chạy thật: `check_frozen` OK 39/39, toàn bộ 58 test pass, benchmark chạy 2 lần cho kết quả giống hệt, log live đã được kiểm tra không chứa API key.
+  - Bài cũng được chạy lại trên một bản sao sạch (không có `.env`, không có `state/`) và cho cùng kết quả.
+- **Hiểu biết về thiết kế:** tôi nắm được các ý chính và giải thích được trong phần trên:
+  - Ba lớp memory (recent messages, `User.md`, summary).
+  - Vì sao Advanced tốn token hơn ở hội thoại ngắn nhưng ít hơn khoảng 60% ở hội thoại dài.
+  - Cách xử lý correction/nhiễu và giới hạn của cách làm dựa trên rule tiếng Việt.
+  - Chi tiết từng dòng code chủ yếu do AI viết.
 - **Tài liệu**: `docs/contracts.md`, `docs/CHECKPOINTS.md`, `docs/student_guide.md`, autograder `lab/tests/autograder/test_lab.py`.
 - **Khó khăn**: tách nơi ở thật khỏi nơi đi họp và câu đính chính trong tiếng Việt; giữ fact qua nhiều lần compact; phân biệt hai loại token khi đo.
