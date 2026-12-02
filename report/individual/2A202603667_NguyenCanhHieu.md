@@ -4,7 +4,7 @@
 
 - Họ và tên: Nguyễn Cảnh Hiếu
 - MSSV: 2A202603667
-- Link repo và commit code đã chạy: https://github.com/canhhieu02/K5-L3A-Track3-Day18-NguyenCanhHieu-2A202603667-MemorySystems4Agent — commit: [điền hash sau khi commit bài làm]
+- Link repo và commit code đã chạy: https://github.com/canhhieu02/K5-L3A-Track3-Day18-NguyenCanhHieu-2A202603667-MemorySystems4Agent — commit code đã chạy (tạo log trong `lab/results/`): `d1dd1762bea334dc27e2e53c19ffc8b96733cd49`
 - Môi trường: Windows 11, Python 3.12.10, venv `.venv`, chỉ cài `lab/config/requirements.txt` (offline).
 
 ```bash
