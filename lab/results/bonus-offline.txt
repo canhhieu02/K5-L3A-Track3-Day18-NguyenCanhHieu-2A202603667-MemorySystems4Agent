@@ -1,0 +1,44 @@
+# Day18 Track3 — Bonus B1/B2 (offline, deterministic)
+
+## B1 — Confidence threshold
+
+Hội thoại dạy:
+- `Mình đang sống ở Huế. Mình làm data engineer.` → câu khẳng định (0.8)
+- `Hình như tháng sau mình sẽ sống ở Đà Lạt.` → câu mơ hồ (0.4)
+- `Có lẽ mình sẽ chuyển sang làm product manager.` → câu mơ hồ (0.4)
+- Sau đó (bước 2): `Giờ mình chuyển sang sống ở Đà Lạt rồi.` → câu đính chính (0.95)
+
+| Ngưỡng | Hỏi thread mới sau 3 câu đầu | Sau câu đính chính | Fact bị bỏ qua |
+|---|---|---|---|
+| 0.0 (tắt — trước) | Nơi ở hiện tại: Đà Lạt; Nghề nghiệp hiện tại: product manager. | Nơi ở hiện tại: Đà Lạt; Nghề nghiệp hiện tại: product manager. | — |
+| 0.7 (bật — sau) | Nơi ở hiện tại: Huế; Nghề nghiệp hiện tại: data engineer. | Nơi ở hiện tại: Đà Lạt; Nghề nghiệp hiện tại: data engineer. | location=Đà Lạt (0.4), profession=product manager (0.4) |
+
+Ảnh hưởng lên benchmark bắt buộc (Advanced, ngưỡng 0.0 so với 0.7):
+
+| Suite | Ngưỡng | Recall | Prompt tokens | Memory growth (bytes) | Fact bị bỏ qua |
+|---|---|---|---|---|---|
+| Standard | 0.0 | 1.000 | 17963 | 314 | 0 |
+| Standard | 0.7 | 1.000 | 17963 | 314 | 0 |
+| Stress | 0.0 | 1.000 | 8487 | 217 | 0 |
+| Stress | 0.7 | 1.000 | 8487 | 217 | 0 |
+
+## B2 — Memory decay (MEMORY_DECAY_DAYS = 30)
+
+Quy tắc: fact bị quên khi `số ngày kể từ lần nhắc cuối > 30 × số lần nhắc`; `name` được bảo vệ.
+
+Dòng thời gian dạy (ngày: câu):
+- ngày 0: `Mình tên là Hải Yến. Mình đang sống ở Quy Nhơn.`
+- ngày 0: `Mình thích uống trà đào.`
+- ngày 5: `Mình vẫn ở Quy Nhơn nhé.`
+- ngày 10: `Mình vẫn ở Quy Nhơn, chưa chuyển.`
+
+→ location được nhắc 3 lần (hạn 90 ngày từ ngày 10), favorite_drink 1 lần (hạn 30 ngày từ ngày 0).
+
+| Ngày hỏi | Decay tắt (trước) | Decay bật (sau) | Field bị quên |
+|---|---|---|---|
+| 20 | Tên: Hải Yến; Nơi ở hiện tại: Quy Nhơn; Đồ uống yêu thích: trà đào. | Tên: Hải Yến; Nơi ở hiện tại: Quy Nhơn; Đồ uống yêu thích: trà đào. | — |
+| 45 | Tên: Hải Yến; Nơi ở hiện tại: Quy Nhơn; Đồ uống yêu thích: trà đào. | Tên: Hải Yến; Nơi ở hiện tại: Quy Nhơn; Đồ uống yêu thích: mình chưa có thông tin. | favorite_drink |
+| 120 | Tên: Hải Yến; Nơi ở hiện tại: Quy Nhơn; Đồ uống yêu thích: trà đào. | Tên: Hải Yến; Nơi ở hiện tại: mình chưa có thông tin; Đồ uống yêu thích: mình chưa có thông tin. | favorite_drink, location |
+
+Rủi ro: ở ngày 45 đồ uống vẫn đúng nhưng đã bị quên vì chỉ được nhắc 1 lần → decay đổi recall lấy hồ sơ gọn.
+

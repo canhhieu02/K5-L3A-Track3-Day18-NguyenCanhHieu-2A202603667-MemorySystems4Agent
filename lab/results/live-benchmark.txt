@@ -1,0 +1,22 @@
+# Day18 Track3 — Bonus B3: offline vs live
+
+provider=gemini, model=gemini-3.5-flash-lite, temperature=0.0
+(API key không được in ra; mọi output đã qua bước redact)
+
+## Long-Context Stress
+
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---|---|---|---|---|---|
+| Baseline (offline) | 2614 | 21330 | 0.000 | 1.000 | 0 | 0 |
+| Baseline (live) | 4317 | 35286 | 0.000 | 1.500 | 0 | 0 |
+| Advanced (offline) | 2617 | 8487 | 1.000 | 5.000 | 217 | 7 |
+| Advanced (live) | 4905 | 13085 | 1.000 | 4.833 | 217 | 28 |
+
+| Agent | Số lời gọi API | Input tokens provider báo | Thời gian (s) |
+|---|---|---|---|
+| Baseline (offline) | 0 | 0 | 0.1 |
+| Baseline (live) | 19 | 38286 | 126.7 |
+| Advanced (offline) | 0 | 0 | 0.1 |
+| Advanced (live) | 19 | 14906 | 132.8 |
+
+Ghi chú: recall/quality dùng cùng hàm chấm chuỗi như offline; câu trả lời live không xác định 100% dù temperature=0.
